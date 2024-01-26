@@ -130,7 +130,8 @@ The purpose of this task is to get more familiar with what an API is. This will 
 I found this recipe application to be rather close to the one I will be designing, so chose it as an example: [https://medium.com/@sarahisdevs/how-to-create-a-recipe-sharing-platform-using-python-and-flask-4eeff6af52b2](https://medium.com/@sarahisdevs/how-to-create-a-recipe-sharing-platform-using-python-and-flask-4eeff6af52b2)
 
 Since the article is a Medium membership article, I have added here the most relevant code snippet:
-`# app.py (continue)
+```python
+# app.py (continue)
 from sqlalchemy import func
 
 @app.route('/')
@@ -158,7 +159,8 @@ def rate_recipe(recipe_id):
 @app.route('/comment/<int:recipe_id>', methods=['POST'])
 def comment(recipe_id):
     # Implement leaving a comment logic here
-    pass`
+    pass
+```
 
 
 ---
