@@ -129,7 +129,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 I found this recipe application to be rather close to the one I will be designing, so chose it as an example: [https://medium.com/@sarahisdevs/how-to-create-a-recipe-sharing-platform-using-python-and-flask-4eeff6af52b2](https://medium.com/@sarahisdevs/how-to-create-a-recipe-sharing-platform-using-python-and-flask-4eeff6af52b2)
 
-Since the article is a Medium membership article, I have added here the most relevant code snippet:
+Since the article is a Medium membership article, I have added the most relevant code snippet here:
 ```python
 # app.py (continue)
 from sqlalchemy import func
@@ -161,7 +161,17 @@ def comment(recipe_id):
     # Implement leaving a comment logic here
     pass
 ```
+The API provides the following functionality:
+* Browsing all available recipes
+* Submitting new recipes
+* Viewing individual recipes
+* Rating recipes
+* Commenting on recipes
+* User authentication (not shown in the code snippet above)
 
+The API could be classified as CRUD REST API, though it doesn't implement all of the CRUD operations (Create, Read, Update, Delete).
+
+The client is a collection of HTML webpages with forms and links as ways to interact with the API. These forms and links then make HTTP requests to the Flask routes. The user can use all of the listed API functionalities through the client.
 
 ---
 
