@@ -126,7 +126,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 </details>
 
 ---
-
+## Example 1:
 I found this recipe application to be rather close to the one I will be designing, so chose it as an example: [https://medium.com/@sarahisdevs/how-to-create-a-recipe-sharing-platform-using-python-and-flask-4eeff6af52b2](https://medium.com/@sarahisdevs/how-to-create-a-recipe-sharing-platform-using-python-and-flask-4eeff6af52b2)
 
 Since the article is a Medium membership article, I have added the most relevant code snippet here:
@@ -172,6 +172,15 @@ The API provides the following functionality:
 The API could be classified as CRUD REST API, though it doesn't implement all of the CRUD operations (Create, Read, Update, Delete).
 
 The client is a collection of HTML webpages with forms and links as ways to interact with the API. These forms and links then make HTTP requests to the Flask routes. The user can use all of the listed API functionalities through the client.
+
+## Example 2:
+Here is another example API that uses RabbitMQ and Pika for message queue handling: [https://blog.devops.dev/rabbitmq-tutorial-bd7e73f8253b](https://blog.devops.dev/rabbitmq-tutorial-bd7e73f8253b) While this might be an overkill for my particular project, I would still like to implement this for learning purposes. Message queue handling can be a very important part of any industrial WEB API, so understanding how it works would be beneficial.
+
+The example has producer Flask application, which receives text input from a HTML form and then sends the text as a message using Pika to the RabbitMQ server "hello" queue. The consumer script continuously listens for new messages on the "hello" queue and decodes the message body and prints it to the console.
+
+The API can be classified as an event-driven architecture, as it uses asynchronous communication and the producer and consumer are decoupled.
+
+The example client is just a web page with a simple HTML form. Technically, the consumer script can also be seen as a client of the message queue.
 
 ---
 
