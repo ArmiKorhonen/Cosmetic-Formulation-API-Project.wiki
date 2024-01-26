@@ -141,14 +141,13 @@ classDiagram
     }
 
     class Rating{
-      +Integer stability
-      +Integer scent
       +Integer overall
+      +Integer scent
+      +Integer stability
     }
 
     class Note{
       +String text
-      +Date date
     }
 ```
 Below is a sequence diagram depicting actions needed for creating and saving a new recipe:
