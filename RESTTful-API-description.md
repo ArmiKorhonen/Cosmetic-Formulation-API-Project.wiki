@@ -287,6 +287,6 @@ The example client is just a web page with a simple HTML form. Technically, the 
 |:------: |:----------:|:----------------:|
 |Designing the concept|Armi Korhonen|2 hours| 
 |Researching related work|Armi Korhonen|3 hours| 
-|Writing the documentation|Armi Korhonen|4 hours| 
+|Writing the documentation|Armi Korhonen|3 hours| 
 |||| 
 |||| 
