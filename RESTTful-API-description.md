@@ -98,7 +98,9 @@ This section is important because it outlines the concepts that you will later i
 * Ability to remove or alter ingredients
 * Ability to authenticate users (requires user information, only logged in users with rights can create and remove recipes)
 * Ability to grade recipes on multiple factors like stability, scent, etc.
-* Ability to add notes
+* Ability to add notes (a note can be instructions or other notes the user might want to add to the recipe)
+
+Below is a class diagram with relations and possible attributes.
 
 ```mermaid
 classDiagram
