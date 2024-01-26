@@ -149,6 +149,31 @@ classDiagram
       +Date date
     }
 ```
+Below is a sequence diagram depicting actions needed for creating and saving a new recipe:
+
+```mermaid
+sequenceDiagram
+    actor RecipeCreator as Recipe Creator
+    participant WebInterface as Web Interface
+    participant AuthService as Authentication Service
+    participant ApiController as API Controller
+    participant Database
+
+    RecipeCreator->>WebInterface: Initiate "Create New Recipe"
+    WebInterface->>AuthService: Verify Authentication
+    AuthService-->>WebInterface: Authenticated
+    WebInterface->>ApiController: Request Ingredients List
+    ApiController->>Database: Fetch Ingredients
+    Database-->>ApiController: Ingredients Data
+    ApiController-->>WebInterface: List Ingredients
+    RecipeCreator->>WebInterface: Select Ingredients & Enter Details
+    WebInterface->>ApiController: Post new recipe
+    ApiController->>Database: Save New Recipe
+    Database-->>ApiController: Recipe Saved
+    ApiController-->>WebInterface: Confirm Recipe Creation
+    WebInterface-->>RecipeCreator: Show Success Message
+```
+
 ---
 
 ## API uses
