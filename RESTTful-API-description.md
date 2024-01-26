@@ -190,9 +190,21 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+There will be a client with a Graphical User Interface, which the users can use for the following purposes:
 
+* User authentication
+* Browsing recipes
+* Creating recipes or creating new versions of existing recipes
+* Rating the existing recipes
 
+The functionality uses the API in the following ways:
+
+* GET requests to retrieve recipes or ingredients.
+* POST requests to submit new recipes or ingredients.
+* PUT or PATCH requests to update existing recipes, ingredients or user information.
+* DELETE requests for removing recipes or ingredients.
+
+There will also be an queueing service, which enables the user to add several ingredients at once. These ingredients will then be added one by one by the queueing service, which uses the API to POST new ingredients. As mentioned in the related work section, this could be done in a simpler way, but the queueing service will be implemented as a learning experience.
 
 ## Related work
 <details>
