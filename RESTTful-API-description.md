@@ -60,7 +60,9 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+The Cosmetic Formulation API provides a way to access existing formulations (later called recipes), create new ones and add ingredients with information about them. Users can also create new versions of existing recipes, rate the recipes based on multiple factors like stability or scent and add notes. Only authenticated users are able to add new recipes. All users can browse the existing recipes.
+
+Cosmetic formulations differ from regular food recipes, as they are clearly separated into different phases, usually consisting of oil-based, water-based and mixing phase. More or less phases are possible. Information on each used ingredient is very important, as they might have strict pH or temperature ranges. While designing and adding new recipes requires manual entry via a web form, adding new ingredient information in bulk in JSON format would be a nice way to populate the ingredient data without having to type in each ingredient information using a form.
 
 ---
 
