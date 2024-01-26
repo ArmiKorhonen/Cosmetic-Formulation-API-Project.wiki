@@ -285,8 +285,8 @@ The example client is just a web page with a simple HTML form. Technically, the 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Writing the documentation|Armi Korhonen|8 hours| 
-|||| 
-|||| 
+|Designing the concept|Armi Korhonen|2 hours| 
+|Researching related work|Armi Korhonen|3 hours| 
+|Writing the documentation|Armi Korhonen|4 hours| 
 |||| 
 |||| 
