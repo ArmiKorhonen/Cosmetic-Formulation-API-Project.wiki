@@ -127,9 +127,39 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
+I found this recipe application to be rather close to the one I will be designing, so chose it as an example: [https://medium.com/@sarahisdevs/how-to-create-a-recipe-sharing-platform-using-python-and-flask-4eeff6af52b2](https://medium.com/@sarahisdevs/how-to-create-a-recipe-sharing-platform-using-python-and-flask-4eeff6af52b2)
 
+Since the article is a Medium membership article, I have added here the most relevant code snippet:
+`# app.py (continue)
+from sqlalchemy import func
 
-:pencil2: *Write your text here*
+@app.route('/')
+def index():
+    recipes = Recipe.query.all()
+    return render_template('index.html', recipes=recipes)
+
+@app.route('/submit_recipe', methods=['GET', 'POST'])
+def submit_recipe():
+    if request.method == 'POST':
+        # Implement recipe submission logic here
+        pass
+    return render_template('submit_recipe.html')
+
+@app.route('/recipe/<int:recipe_id>', methods=['GET', 'POST'])
+def view_recipe(recipe_id):
+    # Implement viewing a single recipe logic here
+    pass
+
+@app.route('/rate_recipe/<int:recipe_id>', methods=['POST'])
+def rate_recipe(recipe_id):
+    # Implement rating a recipe logic here
+    pass
+
+@app.route('/comment/<int:recipe_id>', methods=['POST'])
+def comment(recipe_id):
+    # Implement leaving a comment logic here
+    pass`
+
 
 ---
 
