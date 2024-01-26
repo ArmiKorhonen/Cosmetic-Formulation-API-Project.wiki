@@ -285,7 +285,7 @@ The example client is just a web page with a simple HTML form. Technically, the 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+|Writing the documentation|Armi Korhonen|8 hours| 
 |||| 
 |||| 
 |||| 
