@@ -91,6 +91,8 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
+The following abilities are the most important concepts of the API functionality:
+
 * Ability to browse all recipes
 * Ability to create new recipes from existing ingredients (this requires ingredients to be added first)
 * Ability to create a new version of a previous recipe (this requires an existing recipe)
