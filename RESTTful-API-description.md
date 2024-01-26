@@ -100,6 +100,53 @@ This section is important because it outlines the concepts that you will later i
 * Ability to grade recipes on multiple factors like stability, scent, etc.
 * Ability to add notes
 
+```mermaid
+classDiagram
+    User "1" -- "*" Recipe : creates/edits
+    Recipe "1" -- "*" Ingredient : contains
+    Recipe "1" -- "*" Phase : includes
+    Phase "1" -- "*" Ingredient : contains
+    Recipe "1" -- "*" Rating : has
+    User "1" -- "*" Rating : submits
+    Recipe "1" -- "*" Note : has
+    User "1" -- "*" Note : writes
+    Recipe "1" -- "1..*" Recipe : previous version -> new version
+
+    class User{
+      +String name
+      +String email
+      +Boolean isCreator
+    }
+
+    class Recipe{
+      +String title
+      +String description
+      +Date creationDate
+    }
+
+    class Ingredient{
+      +String name
+      +String description
+      +Range pH
+      +Range temperature
+    }
+
+    class Phase{
+      +String name
+      +String description
+    }
+
+    class Rating{
+      +Integer stability
+      +Integer scent
+      +Integer overall
+    }
+
+    class Note{
+      +String text
+      +Date date
+    }
+```
 ---
 
 ## API uses
