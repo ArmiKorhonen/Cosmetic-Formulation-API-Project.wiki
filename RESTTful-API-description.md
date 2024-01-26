@@ -91,7 +91,14 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+* Ability to browse all recipes
+* Ability to create new recipes from existing ingredients (this requires ingredients to be added first)
+* Ability to create a new version of a previous recipe (this requires an existing recipe)
+* Ability to add new ingredients
+* Ability to remove or alter ingredients
+* Ability to authenticate users (requires user information, only logged in users with rights can create and remove recipes)
+* Ability to grade recipes on multiple factors like stability, scent, etc.
+* Ability to add notes
 
 ---
 
