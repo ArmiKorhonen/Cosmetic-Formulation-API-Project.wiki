@@ -60,7 +60,9 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+The Cosmetic Formulation API provides a way to access existing formulations (later called recipes), create new ones and add ingredients with information about them. Users can also create new versions of existing recipes, rate the recipes based on multiple factors like stability or scent and add notes. Only authenticated users are able to add new recipes. All users can browse the existing recipes.
+
+Cosmetic formulations differ from regular food recipes, as they are clearly separated into different phases, usually consisting of oil-based, water-based and mixing phase. More or less phases are possible. Information on each used ingredient is very important, as they might have strict pH or temperature ranges. While designing and adding new recipes requires manual entry via a web form, adding new ingredient information in bulk in JSON format would be a nice way to populate the ingredient data without having to type in each ingredient information using a form.
 
 ---
 
@@ -89,7 +91,89 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+The following abilities are the most important concepts of the API functionality:
+
+* Ability to browse all recipes
+* Ability to create new recipes from existing ingredients (this requires ingredients to be added first)
+* Ability to create a new version of a previous recipe (this requires an existing recipe)
+* Ability to add new ingredients
+* Ability to remove or alter ingredients
+* Ability to authenticate users (requires user information, only logged in users with rights can create and remove recipes)
+* Ability to grade recipes on multiple factors like stability, scent, etc.
+* Ability to add notes (a note can be instructions or other notes the user might want to add to the recipe)
+
+Below is a class diagram with relations and possible attributes.
+
+```mermaid
+classDiagram
+    User "1" -- "*" Recipe : creates/edits
+    Recipe "1" -- "*" Ingredient : contains
+    Recipe "1" -- "*" Phase : includes
+    Phase "1" -- "*" Ingredient : contains
+    Recipe "1" -- "*" Rating : has
+    User "1" -- "*" Rating : submits
+    Recipe "1" -- "*" Note : has
+    User "1" -- "*" Note : writes
+    Recipe "1" -- "1..*" Recipe : previous version -> new version
+
+    class User{
+      +String name
+      +String email
+      +Boolean isCreator
+    }
+
+    class Recipe{
+      +String title
+      +String description
+      +Date creationDate
+    }
+
+    class Ingredient{
+      +String name
+      +String description
+      +Range pH
+      +Range temperature
+    }
+
+    class Phase{
+      +String name
+      +String description
+    }
+
+    class Rating{
+      +Integer overall
+      +Integer scent
+      +Integer stability
+    }
+
+    class Note{
+      +String text
+    }
+```
+Below is a sequence diagram depicting actions needed for creating and saving a new recipe:
+
+```mermaid
+sequenceDiagram
+    actor RecipeCreator as Recipe Creator
+    participant WebInterface as Web Interface
+    participant AuthService as Authentication Service
+    participant ApiController as API Controller
+    participant Database
+
+    RecipeCreator->>WebInterface: Initiate "Create New Recipe"
+    WebInterface->>AuthService: Verify Authentication
+    AuthService-->>WebInterface: Authenticated
+    WebInterface->>ApiController: Request Ingredients List
+    ApiController->>Database: Fetch Ingredients
+    Database-->>ApiController: Ingredients Data
+    ApiController-->>WebInterface: List Ingredients
+    RecipeCreator->>WebInterface: Select Ingredients & Enter Details
+    WebInterface->>ApiController: Post new recipe
+    ApiController->>Database: Save New Recipe
+    Database-->>ApiController: Recipe Saved
+    ApiController-->>WebInterface: Confirm Recipe Creation
+    WebInterface-->>RecipeCreator: Show Success Message
+```
 
 ---
 
@@ -107,9 +191,21 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+There will be a client with a Graphical User Interface, which the users can use for the following purposes:
 
+* User authentication
+* Browsing recipes
+* Creating recipes or creating new versions of existing recipes
+* Rating the existing recipes
 
+The functionality uses the API in the following ways:
+
+* GET requests to retrieve recipes or ingredients.
+* POST requests to submit new recipes or ingredients.
+* PUT or PATCH requests to update existing recipes, ingredients or user information.
+* DELETE requests for removing recipes or ingredients.
+
+There will also be an queueing service, which enables the user to add several ingredients at once. These ingredients will then be added one by one by the queueing service, which uses the API to POST new ingredients. As mentioned in the related work section, this could be done in a simpler way, but the queueing service will be implemented as a learning experience.
 
 ## Related work
 <details>
@@ -126,10 +222,61 @@ The purpose of this task is to get more familiar with what an API is. This will 
 </details>
 
 ---
+## Example 1:
+I found this recipe application to be rather close to the one I will be designing, so chose it as an example: [https://medium.com/@sarahisdevs/how-to-create-a-recipe-sharing-platform-using-python-and-flask-4eeff6af52b2](https://medium.com/@sarahisdevs/how-to-create-a-recipe-sharing-platform-using-python-and-flask-4eeff6af52b2)
 
+Since the article is a Medium membership article, I have added the most relevant code snippet here:
+```python
+# app.py (continue)
+from sqlalchemy import func
 
+@app.route('/')
+def index():
+    recipes = Recipe.query.all()
+    return render_template('index.html', recipes=recipes)
 
-:pencil2: *Write your text here*
+@app.route('/submit_recipe', methods=['GET', 'POST'])
+def submit_recipe():
+    if request.method == 'POST':
+        # Implement recipe submission logic here
+        pass
+    return render_template('submit_recipe.html')
+
+@app.route('/recipe/<int:recipe_id>', methods=['GET', 'POST'])
+def view_recipe(recipe_id):
+    # Implement viewing a single recipe logic here
+    pass
+
+@app.route('/rate_recipe/<int:recipe_id>', methods=['POST'])
+def rate_recipe(recipe_id):
+    # Implement rating a recipe logic here
+    pass
+
+@app.route('/comment/<int:recipe_id>', methods=['POST'])
+def comment(recipe_id):
+    # Implement leaving a comment logic here
+    pass
+```
+The API provides the following functionality:
+* Browsing all available recipes
+* Submitting new recipes
+* Viewing individual recipes
+* Rating recipes
+* Commenting on recipes
+* User authentication (not shown in the code snippet above)
+
+The API could be classified as CRUD REST API, though it doesn't implement all of the CRUD operations (Create, Read, Update, Delete).
+
+The client is a collection of HTML webpages with forms and links as ways to interact with the API. These forms and links then make HTTP requests to the Flask routes. The user can use all of the listed API functionalities through the client.
+
+## Example 2:
+Here is another example API that uses RabbitMQ and Pika for message queue handling: [https://blog.devops.dev/rabbitmq-tutorial-bd7e73f8253b](https://blog.devops.dev/rabbitmq-tutorial-bd7e73f8253b) While this might be an overkill for my particular project, I would still like to implement this for learning purposes. Message queue handling can be a very important part of any industrial WEB API, so understanding how it works would be beneficial.
+
+The example has producer Flask application, which receives text input from a HTML form and then sends the text as a message using Pika to the RabbitMQ server "hello" queue. The consumer script continuously listens for new messages on the "hello" queue and decodes the message body and prints it to the console.
+
+The API can be classified as an event-driven architecture, as it uses asynchronous communication and the producer and consumer are decoupled.
+
+The example client is just a web page with a simple HTML form. Technically, the consumer script can also be seen as a client of the message queue.
 
 ---
 
@@ -137,8 +284,8 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
+|Designing the concept|Armi Korhonen|2 hours| 
+|Researching related work|Armi Korhonen|3 hours| 
+|Writing the documentation|Armi Korhonen|3 hours| 
 |||| 
 |||| 
