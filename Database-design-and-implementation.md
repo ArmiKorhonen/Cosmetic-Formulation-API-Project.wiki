@@ -146,6 +146,61 @@ Table that connects the recipes, ingredients and phases together.
 | quantity      | String  |                     | Quantity of the ingredient for this phase       |                       |                                      |
 | note          | Text    | Optional            | Specific notes on using the ingredient in phase  |                       |                                      |
 
+### Entity-Relationship diagram
+
+```mermaid
+erDiagram
+    USER {
+        int id PK "Unique identifier"
+        string username "Unique, Not Null"
+        string password "Not Null"
+        string email "Unique, Not Null"
+    }
+    
+    RECIPE {
+        int id PK "Unique identifier"
+        string title "Not Null"
+        text description
+        int user_id FK "Links to USER"
+    }
+    
+    INGREDIENT {
+        int id PK "Unique identifier"
+        string name "Unique, Not Null"
+        string INCI_name "Not Null"
+        text description
+        float ph_min
+        float ph_max
+        float temp_min
+        float temp_max
+        float use_level_min
+        float use_level_max
+    }
+    
+    PHASE {
+        int id PK "Unique identifier"
+        int recipe_id FK "Links to RECIPE"
+        string name "Not Null"
+    }
+    
+    RECIPE_INGREDIENT_PHASE {
+        int id PK "Unique identifier"
+        int recipe_id FK "Links to RECIPE"
+        int phase_id FK "Links to PHASE"
+        int ingredient_id FK "Links to INGREDIENT"
+        string quantity
+        text note "Optional"
+    }
+    
+    USER ||--o{ RECIPE : "creates/edits"
+    RECIPE ||--o{ PHASE : "includes"
+    PHASE ||--o{ RECIPE_INGREDIENT_PHASE : "has"
+    INGREDIENT ||--o{ RECIPE_INGREDIENT_PHASE : "included in"
+    RECIPE_INGREDIENT_PHASE }|--|| RECIPE : "part of"
+    RECIPE_INGREDIENT_PHASE }|--|| PHASE : "within"
+    RECIPE_INGREDIENT_PHASE }|--|| INGREDIENT : "uses"
+```
+
 ---
 
 ## Database implementation
