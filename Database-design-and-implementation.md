@@ -112,15 +112,16 @@ Information for the recipe and link to who has created it.
 ### Ingredient
 Information about an individual ingredient used in recipes.
 
-| Name           | Type    | Restrictions       | Description                             | Characteristics | Links |
-|----------------|---------|--------------------|-----------------------------------------|-----------------|-------|
-| id             | Integer | Auto-increment     | Unique identifier for the ingredient    | Primary Key     |       |
-| name           | String  | 50 characters max  | Name of the ingredient                  | Unique, Not Null|       |
-| description    | Text    |                    | Detailed information about the ingredient|                |       |
-| ph_min         | Float   |                    | Minimum pH range for the ingredient     |                 |       |
-| ph_max         | Float   |                    | Maximum pH range for the ingredient     |                 |       |
-| temp_min       | Float   |                    | Minimum temperature range (°C)          |                 |       |
-| temp_max       | Float   |                    | Maximum temperature range (°C)          |                 |       |
+| Name           | Type    | Restrictions       | Description                                         | Characteristics         | Links |
+|----------------|---------|--------------------|-----------------------------------------------------|-------------------------|-------|
+| id             | Integer | Auto-increment     | Unique identifier for the ingredient                | Primary Key             |       |
+| name           | String  | 50 characters max  | Common name of the ingredient                       | Not Null                |       |
+| INCI_name      | String  | 100 characters max | International Nomenclature Cosmetic Ingredient name | Not Null                |       |
+| description    | Text    |                    | Detailed information about the ingredient           |                         |       |
+| ph_min         | Float   |                    | Minimum pH range for the ingredient                 | Decimal precision (2,1) |       |
+| ph_max         | Float   |                    | Maximum pH range for the ingredient                 | Decimal precision (2,1) |       |
+| temp_min       | Float   |                    | Minimum temperature range (°C) for the ingredient   | Decimal precision (2,1) |       |
+| temp_max       | Float   |                    | Maximum temperature range (°C) for the ingredient   | Decimal precision (2,1) |       |
 
 ### Phase
 Each recipe requires different phases, which are collections of ingredients used in each phase.
