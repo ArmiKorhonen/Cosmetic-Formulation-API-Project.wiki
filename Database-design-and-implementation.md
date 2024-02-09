@@ -88,6 +88,16 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
+### User
+User information used for authentication and identifying recipe creators.
+
+| Name     | Type    | Restrictions         | Description                       | Characteristics | Links |
+|----------|---------|----------------------|-----------------------------------|-----------------|-------|
+| id       | Integer | Auto-increment       | Unique identifier for the user    | Primary Key     |       |
+| username | String  | 30 characters max    | Username for user account         | Unique, Not Null|       |
+| password | String  |                      | Hashed password                   | Not Null        |       |
+| email    | String  |                      | User's email address              | Unique, Not Null|       |
+
 ---
 
 ## Database implementation
