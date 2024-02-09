@@ -98,6 +98,51 @@ User information used for authentication and identifying recipe creators.
 | password | String  |                      | Hashed password                   | Not Null        |       |
 | email    | String  |                      | User's email address              | Unique, Not Null|       |
 
+### Recipe
+Information for the recipe and link to who has created it.
+
+| Name        | Type    | Restrictions         | Description                         | Characteristics | Links    |
+|-------------|---------|----------------------|-------------------------------------|-----------------|----------|
+| id          | Integer | Auto-increment       | Unique identifier for the recipe    | Primary Key     |          |
+| title       | String  | 100 characters max   | Title of the recipe                 | Not Null        |          |
+| description | Text    |                      | Detailed description of the recipe  |                 |          |
+| user_id     | Integer |                      | ID of the user who created the recipe| Foreign Key    | User(id) |
+
+
+### Ingredient
+Information about an individual ingredient used in recipes.
+
+| Name           | Type    | Restrictions       | Description                             | Characteristics | Links |
+|----------------|---------|--------------------|-----------------------------------------|-----------------|-------|
+| id             | Integer | Auto-increment     | Unique identifier for the ingredient    | Primary Key     |       |
+| name           | String  | 50 characters max  | Name of the ingredient                  | Unique, Not Null|       |
+| description    | Text    |                    | Detailed information about the ingredient|                |       |
+| ph_min         | Float   |                    | Minimum pH range for the ingredient     |                 |       |
+| ph_max         | Float   |                    | Maximum pH range for the ingredient     |                 |       |
+| temp_min       | Float   |                    | Minimum temperature range (°C)          |                 |       |
+| temp_max       | Float   |                    | Maximum temperature range (°C)          |                 |       |
+
+### Phase
+Each recipe requires different phases, which are collections of ingredients used in each phase.
+
+| Name      | Type    | Restrictions       | Description                             | Characteristics | Links      |
+|-----------|---------|--------------------|-----------------------------------------|-----------------|------------|
+| id        | Integer | Auto-increment     | Unique identifier for the phase         | Primary Key     |            |
+| recipe_id | Integer |                    | ID of the recipe                        | Foreign Key     | Recipe(id) |
+| name      | String  | 50 characters max  | Name of the phase                       | Not Null        |            |
+
+### Recipe-Ingredient-Phase
+Table that connects the recipes, ingredients and phases together.
+
+| Name          | Type    | Restrictions        | Description                                      | Characteristics       | Links                                |
+|---------------|---------|---------------------|--------------------------------------------------|-----------------------|--------------------------------------|
+| id            | Integer | Auto-increment      | Unique identifier for the recipe ingredient phase| Primary Key           |                                      |
+| recipe_id     | Integer |                     | ID of the recipe                                 | Foreign Key           | Recipe(id)                           |
+| phase_id      | Integer |                     | ID of the phase in the recipe                    | Foreign Key           | Phase(id)                            |
+| ingredient_id | Integer |                     | ID of the ingredient                             | Foreign Key           | Ingredient(id)                       |
+| quantity      | String  |                     | Quantity of the ingredient for this phase       |                       |                                      |
+| note          | Text    | Optional            | Specific notes on using the ingredient in phase  |                       |                                      |
+
 ---
 
 ## Database implementation
