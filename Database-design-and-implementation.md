@@ -118,10 +118,12 @@ Information about an individual ingredient used in recipes.
 | name           | String  | 50 characters max  | Common name of the ingredient                       | Not Null                |       |
 | INCI_name      | String  | 100 characters max | International Nomenclature Cosmetic Ingredient name | Not Null                |       |
 | description    | Text    |                    | Detailed information about the ingredient           |                         |       |
-| ph_min         | Float   |                    | Minimum pH range for the ingredient                 | Decimal precision (2,1) |       |
-| ph_max         | Float   |                    | Maximum pH range for the ingredient                 | Decimal precision (2,1) |       |
-| temp_min       | Float   |                    | Minimum temperature range (°C) for the ingredient   | Decimal precision (2,1) |       |
-| temp_max       | Float   |                    | Maximum temperature range (°C) for the ingredient   | Decimal precision (2,1) |       |
+| ph_min         | Float   |                    | Minimum pH range for the ingredient                 |                         |       |
+| ph_max         | Float   |                    | Maximum pH range for the ingredient                 |                         |       |
+| temp_min       | Float   |                    | Minimum temperature range (°C) for the ingredient   |                         |       |
+| temp_max       | Float   |                    | Maximum temperature range (°C) for the ingredient   |                         |       |
+| use_level_min  | Float   |                    | Minimum use level (%) for the ingredient            |                         |       |
+| use_level_max  | Float   |                    | Maximum use level (%) for the ingredient            |                         |       |
 
 ### Phase
 Each recipe requires different phases, which are collections of ingredients used in each phase.
