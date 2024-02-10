@@ -143,7 +143,7 @@ Table that connects the recipes, ingredients and phases together.
 | recipe_id     | Integer |                     | ID of the recipe                                 | Foreign Key           | Recipe(id)                           |
 | phase_id      | Integer |                     | ID of the phase in the recipe                    | Foreign Key           | Phase(id)                            |
 | ingredient_id | Integer |                     | ID of the ingredient                             | Foreign Key           | Ingredient(id)                       |
-| quantity      | String  |                     | Quantity of the ingredient for this phase       |                       |                                      |
+| quantity      | Float   |                     | Quantity of the ingredient for this phase        |                       |                                      |
 | note          | Text    | Optional            | Specific notes on using the ingredient in phase  |                       |                                      |
 
 ### Entity-Relationship diagram
@@ -188,7 +188,7 @@ erDiagram
         int recipe_id FK "Links to RECIPE"
         int phase_id FK "Links to PHASE"
         int ingredient_id FK "Links to INGREDIENT"
-        string quantity
+        float quantity
         text note "Optional"
     }
     
