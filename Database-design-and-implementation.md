@@ -117,6 +117,7 @@ Information about an individual ingredient used in recipes.
 | id             | Integer | Auto-increment     | Unique identifier for the ingredient                | Primary Key             |       |
 | name           | String  | 50 characters max  | Common name of the ingredient                       | Not Null                |       |
 | INCI_name      | String  | 100 characters max | International Nomenclature Cosmetic Ingredient name | Not Null                |       |
+| function       | String  | 100 characters max | Function of the ingredient                          |                         |       |
 | description    | Text    |                    | Detailed information about the ingredient           |                         |       |
 | ph_min         | Float   |                    | Minimum pH range for the ingredient                 |                         |       |
 | ph_max         | Float   |                    | Maximum pH range for the ingredient                 |                         |       |
@@ -168,6 +169,7 @@ erDiagram
         int id PK "Unique identifier"
         string name "Unique, Not Null"
         string INCI_name "Not Null"
+        string function
         text description
         float ph_min
         float ph_max
