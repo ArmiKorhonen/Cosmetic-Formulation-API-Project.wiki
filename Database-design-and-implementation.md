@@ -76,17 +76,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 </details>
 
 ---
-
-:pencil2: *The table can have the following structure*
-
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
-
-:pencil2: *Do not forget to include a diagram presenting the relations*
+## Database models
 
 ### User
 User information used for authentication and identifying recipe creators.
@@ -147,7 +137,7 @@ Table that connects the recipes, ingredients and phases together.
 | quantity      | Float   |                     | Quantity of the ingredient for this phase        |                       |                                      |
 | note          | Text    | Optional            | Specific notes on using the ingredient in phase  |                       |                                      |
 
-### Entity-Relationship diagram
+## Entity-Relationship diagram
 
 ```mermaid
 erDiagram
