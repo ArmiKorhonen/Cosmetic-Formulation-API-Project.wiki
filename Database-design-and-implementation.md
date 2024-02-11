@@ -232,8 +232,8 @@ erDiagram
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
+|Database design|Armi Korhonen|6h| 
+|Database creation scripts|Armi Korhonen|4h| 
+|Database documentation|Armi Korhonen|3h| 
 |||| 
 |||| 
