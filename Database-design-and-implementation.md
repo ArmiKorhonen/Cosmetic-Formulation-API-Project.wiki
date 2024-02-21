@@ -156,36 +156,39 @@ This table stores different versions of a recipe, including when each version wa
 erDiagram
     USER {
         int id PK "Unique identifier"
-        string username "Unique, Not Null"
-        string password "Not Null"
-        string email "Unique, Not Null"
+        string username "Unique, 30 characters max, Not Null"
+        string password "100 characters max, Not Null"
+        string email "Unique, 100 characters max, Not Null"
     }
     
     RECIPE {
         int id PK "Unique identifier"
-        string title "Not Null"
-        text description
+        string title "100 characters max, Not Null"
+        text description "Optional"
         int user_id FK "Links to USER"
+        int rating "Optional"
+        text instructions "Optional"
     }
     
     INGREDIENT {
         int id PK "Unique identifier"
-        string name "Unique, Not Null"
-        string INCI_name "Not Null"
-        string function
-        text description
-        float ph_min
-        float ph_max
-        float temp_min
-        float temp_max
-        float use_level_min
-        float use_level_max
+        string name "Unique, 50 characters max, Not Null"
+        string INCI_name "100 characters max, Not Null"
+        string function "100 characters max, Optional"
+        text description "Optional"
+        float ph_min "Optional"
+        float ph_max "Optional"
+        float temp_min "Optional"
+        float temp_max "Optional"
+        float use_level_min "Optional"
+        float use_level_max "Optional"
     }
     
     PHASE {
         int id PK "Unique identifier"
         int recipe_id FK "Links to RECIPE"
-        string name "Not Null"
+        string name "50 characters max, Not Null"
+        text note "Optional"
     }
     
     RECIPE_INGREDIENT_PHASE {
@@ -193,8 +196,15 @@ erDiagram
         int recipe_id FK "Links to RECIPE"
         int phase_id FK "Links to PHASE"
         int ingredient_id FK "Links to INGREDIENT"
-        float quantity
+        float quantity "Not Null"
         text note "Optional"
+    }
+    
+    RECIPE_VERSION {
+        int id PK "Unique identifier"
+        int recipe_id FK "Links to RECIPE"
+        int version_number "Not Null"
+        datetime creation_date "Not Null, Default to current UTC"
     }
     
     USER ||--o{ RECIPE : "creates/edits"
@@ -204,6 +214,8 @@ erDiagram
     RECIPE_INGREDIENT_PHASE }|--|| RECIPE : "part of"
     RECIPE_INGREDIENT_PHASE }|--|| PHASE : "within"
     RECIPE_INGREDIENT_PHASE }|--|| INGREDIENT : "uses"
+    RECIPE ||--o{ RECIPE_VERSION : "has versions of"
+
 ```
 
 ---
