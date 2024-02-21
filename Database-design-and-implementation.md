@@ -91,13 +91,15 @@ User information used for authentication and identifying recipe creators.
 ### Recipe
 Information for the recipe and link to who has created it.
 
-| Name        | Type    | Restrictions         | Description                         | Characteristics | Links    |
-|-------------|---------|----------------------|-------------------------------------|-----------------|----------|
-| id          | Integer | Auto-increment       | Unique identifier for the recipe    | Primary Key     |          |
-| title       | String  | 100 characters max   | Title of the recipe                 | Not Null        |          |
-| description | Text    |                      | Detailed description of the recipe  |                 |          |
-| user_id     | Integer |                      | ID of the user who created the recipe| Foreign Key    | User(id) |
-
+| Name           | Type    | Restrictions          | Description                               | Characteristics | Links       |
+|----------------|---------|-----------------------|-------------------------------------------|-----------------|-------------|
+| id             | Integer | Auto-increment        | Unique identifier for the recipe          | Primary Key     |             |
+| title          | String  | 100 characters max    | Title of the recipe                       | Not Null        |             |
+| description    | Text    |                       | Detailed description of the recipe        |                 |             |
+| user_id        | Integer |                       | ID of the user who created the recipe     | Foreign Key     | User(id)    |
+| phases         | -       | -                     | Relationship to Phase model               | -               | Phase(recipe_id) |
+| rating         | Integer | Optional              | Numeric rating of the recipe              |                 |             |
+| instructions   | Text    | Optional              | Step-by-step instructions for the recipe  |                 |             |
 
 ### Ingredient
 Information about an individual ingredient used in recipes.
@@ -124,6 +126,7 @@ Each recipe requires different phases, which are collections of ingredients used
 | id        | Integer | Auto-increment     | Unique identifier for the phase         | Primary Key     |            |
 | recipe_id | Integer |                    | ID of the recipe                        | Foreign Key     | Recipe(id) |
 | name      | String  | 50 characters max  | Name of the phase                       | Not Null        |            |
+| note      | String  |                    | Note for the phase                      |                 |            |
 
 ### Recipe-Ingredient-Phase
 Table that connects the recipes, ingredients and phases together.
@@ -135,7 +138,17 @@ Table that connects the recipes, ingredients and phases together.
 | phase_id      | Integer |                     | ID of the phase in the recipe                    | Foreign Key           | Phase(id)                            |
 | ingredient_id | Integer |                     | ID of the ingredient                             | Foreign Key           | Ingredient(id)                       |
 | quantity      | Float   |                     | Quantity of the ingredient for this phase        |                       |                                      |
-| note          | Text    | Optional            | Specific notes on using the ingredient in phase  |                       |                                      |
+
+### RecipeVersion
+This table stores different versions of a recipe, including when each version was created.
+
+| Name           | Type     | Restrictions           | Description                                        | Characteristics | Links         |
+|----------------|----------|------------------------|----------------------------------------------------|-----------------|---------------|
+| id             | Integer  | Auto-increment         | Unique identifier for the recipe version          | Primary Key     |               |
+| recipe_id      | Integer  |                        | ID of the recipe this version belongs to           | Foreign Key     | Recipe(id)    |
+| version_number | Integer  |                        | The version number of the recipe                   | Not Null        |               |
+| creation_date  | DateTime | Default to current UTC | The date and time when this version was created    | Not Null        |               |
+
 
 ## Entity-Relationship diagram
 
