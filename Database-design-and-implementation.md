@@ -148,7 +148,7 @@ This table stores different versions of a recipe, including when each version wa
 | recipe_id      | Integer  |                        | ID of the recipe this version belongs to           | Foreign Key     | Recipe(id)    |
 | version_number | Integer  |                        | The version number of the recipe                   | Not Null        |               |
 | creation_date  | DateTime | Default to current UTC | The date and time when this version was created    | Not Null        |               |
-
+| recipe         | -        | -                      | Relationship to Recipe model                       | -               | Recipe(versions)          |
 
 ## Entity-Relationship diagram
 
