@@ -125,7 +125,6 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ```mermaid
 erDiagram
-erDiagram
     RECIPE {
         int id PK "Unique identifier"
         string title "Not Null"
