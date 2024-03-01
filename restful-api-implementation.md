@@ -154,7 +154,30 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+
+### Addressability
+
+**Addressability** is the principle that every resource should be identifiable through a unique URL. Each resource is accessible via a specific endpoint:
+
+- **Ingredients** are accessible at `/api/ingredients` for the collection and `/api/ingredients/<int:id>` for individual items. This allows clients to directly address the entire collection of ingredients or a single ingredient by its ID.
+- **Recipes** follow a similar pattern, with the collection accessible at `/api/recipes` and individual recipes at `/api/recipes/<int:id>`.
+
+
+### Uniform Interface
+
+The **Uniform Interface** principle dictates that the API should provide a consistent way to interact with resources, typically through standard HTTP methods:
+
+- **GET** is used to retrieve resources. For example, `GET /api/ingredients` retrieves all ingredients, and `GET /api/ingredients/<int:id>` retrieves a specific ingredient by its ID.
+- **POST** is used to create new resources. For instance, sending a POST request to `/api/ingredients` with the ingredient's data in the request body will create a new ingredient.
+- **PUT** is used for updating resources. For example, `PUT /api/ingredients/<int:id>` allows updating the details of a specific ingredient.
+- **DELETE** is used to remove resources. For instance, `DELETE /api/recipes/<int:id>` deletes a specific recipe.
+
+### Statelessness
+
+**Statelessness** means that each request from the client to the server must contain all the information needed to understand and complete the request. The server does not store any client context between requests.
+
+- Each request to retrieve, create, update, or delete a resource includes all necessary information. For example, a POST request to `/api/ingredients` contains all required fields to create a new ingredient in the request body.
+- The server does not rely on any stored state to process requests. For instance, when updating an ingredient with a PUT request to `/api/ingredients/<int:id>`, the client must provide the complete updated information for the ingredient. The server uses only the information provided in the request to process it.
 
 ---
 
