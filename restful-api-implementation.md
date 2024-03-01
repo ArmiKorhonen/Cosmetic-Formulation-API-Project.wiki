@@ -54,10 +54,13 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+|  Resource name        | Resource url               | Resource description                                                 | Supported Methods    | Implemented |
+|:---------------------:|:--------------------------:|:--------------------------------------------------------------------:|:--------------------:|:-----------:|
+| IngredientCollection  | /api/ingredients           | Manages the collection of all ingredients. Allows listing and adding.| GET, POST            | Yes         |
+| IngredientItem        | /api/ingredients/<int:id>  | Manages a single ingredient. Allows retrieval, update, and deletion. | GET, PUT, DELETE     | Yes         |
+| RecipeCollection      | /api/recipes               | Manages the collection of all recipes. Allows listing and adding.    | GET, POST            | Yes         |
+| RecipeItem            | /api/recipes/<int:id>      | Manages a single recipe. Currently supports deletion only.           | DELETE               | Yes         |
+
 
 ---
 
