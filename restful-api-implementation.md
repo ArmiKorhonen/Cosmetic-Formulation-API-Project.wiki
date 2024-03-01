@@ -59,7 +59,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | IngredientCollection  | /api/ingredients           | Manages the collection of all ingredients. Allows listing and adding.| GET, POST            | Yes         |
 | IngredientItem        | /api/ingredients/<int:id>  | Manages a single ingredient. Allows retrieval, update, and deletion. | GET, PUT, DELETE     | Yes         |
 | RecipeCollection      | /api/recipes               | Manages the collection of all recipes. Allows listing and adding.    | GET, POST            | Yes         |
-| RecipeItem            | /api/recipes/<int:id>      | Manages a single recipe. Currently supports deletion only.           | DELETE               | Yes         |
+| RecipeItem            | /api/recipes/<int:id>      | Manages a single recipe. Allows retrieval and deletion.          | GET, DELETE               | Yes         |
 
 
 ---
