@@ -128,7 +128,7 @@ I honestly don't quite know what I would change. I understand the need for Lovel
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+|Analysis and reflection|Armi Korhonen|1h| 
 |||| 
 |||| 
 |||| 
