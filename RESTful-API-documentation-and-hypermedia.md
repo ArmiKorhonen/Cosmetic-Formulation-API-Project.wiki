@@ -177,7 +177,8 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+[API Documentation](https://github.com/ArmiKorhonen/Cosmetic-Formulation-API-Project/tree/main/documentation)
+
 
 
 ---
@@ -185,7 +186,7 @@ For all resources you must cover:
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+|API documentation and hypermedia|Armi Korhonen|25h| 
 |||| 
 |||| 
 |||| 
