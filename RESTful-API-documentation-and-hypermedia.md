@@ -138,7 +138,40 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 ---
 
-:pencil2: <em>Write your text here </em>
+## Media Type Declaration and API Connectedness
+
+### Chosen Media Type
+
+**Media Type:** `application/vnd.cosmeapi+json`
+
+**Reasoning:**
+- **Custom Vendor Media Type:** Utilizing a vendor-specific prefix (`vnd.cosmeapi`) specifies that the content returned is specific to the CosmeApi project, containing custom structured data.
+- **JSON Format:** The `+json` suffix indicates the use of JSON, a widely recognized, lightweight, and easy-to-parse format, making it accessible for API consumers across different environments.
+
+### Custom Link Relations
+
+I define several custom link relations in the API to enhance navigability and self-description, which are not sufficiently covered by standard IANA link relations.
+
+**Custom Relations:**
+- **addIngredient**
+- **edit**
+- **delete**
+
+**Justifications:**
+- **addIngredient:** This relation specifies where and how clients can create new entries, providing details on the method and schema required.
+- **edit:** Although IANA provides `edit-form`, it's not widely adopted. My `edit` relation explicitly enables updates to resources, making the API more intuitive.
+- **delete:** Explicitly indicating where a DELETE request can be sent clarifies the API’s capabilities, aiding in resource management.
+
+### Connectedness in the API
+
+Connectedness refers to the extent to which API resources are interlinked, allowing users to navigate the API effortlessly without prior knowledge of URI structures.
+
+**Implementation of Connectedness:**
+- **Hypermedia Controls:** Each resource includes hypermedia controls (`@controls`) that provide actionable links for performing operations (e.g., self, add, edit, delete) directly associated with the resource.
+- **Self-descriptive Messages:** The API responses not only deliver data but also guide users on further actions possible with the resources, enhancing discoverability and user experience.
+- **Dynamic Client Navigation:** The inclusion of actionable links within responses allows clients to navigate and interact with the API dynamically based on the current state of resources, reducing the need for hardcoded URLs.
+
+
 
 
 ---
