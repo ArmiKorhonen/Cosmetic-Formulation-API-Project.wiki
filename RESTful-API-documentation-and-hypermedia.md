@@ -186,7 +186,7 @@ For all resources you must cover:
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|API documentation and hypermedia|Armi Korhonen|25h| 
+|API documentation and hypermedia|Armi Korhonen|30h| 
 |||| 
 |||| 
 |||| 
