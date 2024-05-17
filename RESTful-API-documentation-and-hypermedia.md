@@ -247,7 +247,7 @@ For all resources you must cover:
 ---
 
 
-[API Documentation](https://github.com/ArmiKorhonen/Cosmetic-Formulation-API-Project/tree/main/documentation)
+[API Documentation for CosmeApi](https://github.com/ArmiKorhonen/Cosmetic-Formulation-API-Project/tree/main/documentation)
 
 
 
