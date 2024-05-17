@@ -59,7 +59,45 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+
+# Application Description
+
+## Overview
+CosmeAPI is a React web application designed for cosmetic formulation. The platform facilitates the formulation, management, and analysis of cosmetic products by providing a user interface for creating, editing, and viewing recipes that include various ingredients and their specific properties as well as different phases.
+
+## Goals of the Application
+1. **Streamline Recipe Creation**: Simplify the process of creating and adjusting cosmetic recipes, allowing users to define phases and ingredients with specific quantities and properties.
+2. **Centralized Recipe Management**: Offer a centralized repository where users can store, search, and manage recipes with ease.
+3. **Enhance Ingredient Insight**: Provide detailed insights into ingredients used in cosmetic products, including safety, functionality, and compliance information.
+
+## Why Users Would Like to Use This Application
+- **Efficiency**: Significantly reduces the time and effort required to formulate and test new cosmetic products.
+- **Accuracy**: Helps ensure the accuracy of formulations with detailed tracking of ingredient percentages and properties.
+
+## Functionality Provided by the RESTful API
+
+### Core Functionalities
+1. **Ingredient Management**:
+   - **GET /api/ingredients**: Retrieve a list of all ingredients with detailed properties.
+   - **POST /api/ingredients**: Add new ingredients to the database.
+   - **PUT /api/ingredients/{cas_number}**: Update existing ingredients.
+   - **DELETE /api/ingredients/{cas_number}**: Remove ingredients from the database.
+
+2. **Recipe Management**:
+   - **GET /api/recipes**: Fetch all recipes including detailed phases and ingredients.
+   - **POST /api/recipes**: Create new cosmetic recipes with multiple phases and ingredients.
+   - **GET /api/recipes/{id}**: Retrieve detailed information on a specific recipe.
+   - **PUT /api/recipes/{id}**: Update details of an existing recipe.
+   - **DELETE /api/recipes/{id}**: Delete a recipe from the database.
+
+3. **Rating System**:
+   - **POST /api/recipes/{recipe_id}/ratings**: Submit a new rating for a recipe.
+   - **GET /api/recipes/{recipe_id}/ratings**: Retrieve average ratings and detailed feedback for a recipe.
+
+
+### User Interactions
+Users interact with the API through a front-end application that provides forms for inputting data, buttons for submitting data, and tables for displaying information. The API handles these requests in the background, providing a seamless user experience.
+
 
 ---
 
