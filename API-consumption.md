@@ -347,8 +347,8 @@ Provide a diagram that shows how the service communicates with other parts in th
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
+|Client design and development|Armi Korhonen|30h| 
+|Client refactoring|Armi Korhonen|15h| 
 |||| 
 |||| 
 |||| 
