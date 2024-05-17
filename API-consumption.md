@@ -204,7 +204,32 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Add your diagrams here*
+```mermaid
+flowchart TD
+    Home[Home Screen]
+    Ingredients[Ingredients Menu]
+    Recipes[Recipes Menu]
+    AllIngredients[All Ingredients]
+    AddNewIngredients[Add New Ingredients]
+    AllRecipes[All Recipes]
+    AddNewRecipe[Add New Recipe]
+
+    Home --> Ingredients
+    Home --> Recipes
+
+    Ingredients --> AllIngredients
+    Ingredients --> AddNewIngredients
+
+    Recipes --> AllRecipes
+    Recipes --> ViewRecipe
+    Recipes --> AddNewRecipe
+
+    AllIngredients --> Home
+    AddNewIngredients --> Home
+    AllRecipes --> Home
+    AddNewRecipe --> Home
+    ViewRecipe --> Home
+```
 
 ## Client implementation
 
