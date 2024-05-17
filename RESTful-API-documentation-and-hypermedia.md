@@ -61,7 +61,44 @@ Include a state diagram of your application, with all the application states. Ea
 
 ---
 
-:pencil2: *Draw here your state machine diagram*
+```mermaid
+stateDiagram-v2
+    state Ingredients {
+        state "Ingredients Collection" as IngredientsCol
+        state "Single Ingredient" as IngredientItem
+
+        IngredientsCol --> IngredientItem: select item
+        IngredientItem --> IngredientsCol: back to collection
+        IngredientsCol --> IngredientItem: add new
+        IngredientItem --> IngredientItem: update
+        IngredientItem --> IngredientsCol: delete
+    }
+
+    state Recipes {
+        state "Recipes Collection" as RecipesCol
+        state "Single Recipe" as RecipeItem {
+            state "Recipe Ratings Collection" as RatingsCol
+            state "Single Rating" as RatingItem
+
+            RatingsCol --> RatingItem: select rating
+            RatingItem --> RatingsCol: back to ratings
+            RatingsCol --> RatingItem: add new rating
+            RatingItem --> RatingItem: update rating
+            RatingItem --> RatingsCol: delete rating
+        }
+
+        RecipesCol --> RecipeItem: select recipe
+        RecipeItem --> RecipesCol: back to collection
+        RecipesCol --> RecipeItem: add new recipe
+        RecipeItem --> RecipeItem: update recipe
+        RecipeItem --> RecipesCol: delete recipe
+    }
+
+    %% Transitions between different states
+    IngredientItem --> RecipeItem: used in recipe
+    RecipeItem --> IngredientItem: view ingredient details
+
+```
 
 ---
 ## Hypermedia implementation 
