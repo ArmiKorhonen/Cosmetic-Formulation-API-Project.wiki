@@ -60,6 +60,8 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | IngredientItem        | /api/ingredients/<int:id>  | Manages a single ingredient. Allows retrieval, update, and deletion. | GET, PUT, DELETE     | Yes         |
 | RecipeCollection      | /api/recipes               | Manages the collection of all recipes. Allows listing and adding.    | GET, POST            | Yes         |
 | RecipeItem            | /api/recipes/<int:id>      | Manages a single recipe. Allows retrieval and deletion.          | GET, DELETE               | Yes         |
+| RecipeRatingCollection  | /api/recipes/<int:id>/ratings        | Manages and accesses collections of ratings for a specific recipe. Allows adding new ratings and retrieving all ratings. | POST, GET         | Yes         |
+| RecipeRating            | /api/recipes/<int:id>/ratings/average| Retrieves the average ratings of a specific recipe.                | GET               | Yes         |
 
 
 ---
@@ -161,7 +163,7 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 - **Ingredients** are accessible at `/api/ingredients` for the collection and `/api/ingredients/<int:id>` for individual items. This allows clients to directly address the entire collection of ingredients or a single ingredient by its ID.
 - **Recipes** follow a similar pattern, with the collection accessible at `/api/recipes` and individual recipes at `/api/recipes/<int:id>`.
-
+- **Recipe Ratings** are accessible at `/api/recipes/<int:id>/ratings` for accessing or adding ratings to a specific recipe. The average ratings can be accessed at `/api/recipes/<int:id>/ratings/average`. These endpoints enable direct interaction with ratings associated with a particular recipe.
 
 ### Uniform Interface
 
