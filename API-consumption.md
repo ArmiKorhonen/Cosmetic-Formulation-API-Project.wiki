@@ -118,7 +118,49 @@ Provide a use case diagram of your application. For each case, specify which is 
 ---
 
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
+```mermaid
+classDiagram
+    class User {
+        <<actor>>
+    }
+
+    class Ingredient_Management {
+
+    }
+
+    class Recipe_Management {
+
+    }
+
+    class Rate_Recipe {
+
+    }
+
+    class View_Ratings {
+
+    }
+
+    User --> Ingredient_Management : Uses
+    User --> Recipe_Management : Uses
+    User --> Rate_Recipe : Uses
+    User --> View_Ratings : Uses
+
+    Ingredient_Management : GET /api/ingredients
+    Ingredient_Management : POST /api/ingredients
+    Ingredient_Management : PUT /api/ingredients/{cas}
+    Ingredient_Management : DELETE /api/ingredients/{cas}
+
+    Recipe_Management : GET /api/recipes
+    Recipe_Management : POST /api/recipes
+    Recipe_Management : GET /api/recipes/{id}
+    Recipe_Management : PUT /api/recipes/{id}
+    Recipe_Management : DELETE /api/recipes/{id}
+
+    Rate_Recipe : POST /api/recipes/{recipe_id}/ratings
+
+    View_Ratings : GET /api/recipes/{recipe_id}/ratings
+```
+
 
 ---
 
@@ -139,7 +181,10 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+![Ingredient list](https://raw.githubusercontent.com/ArmiKorhonen/Cosmetic-Formulation-API-Project/main/client/screenshots/ingredient-list.png "Ingredient list")
+![Ingredient add](https://raw.githubusercontent.com/ArmiKorhonen/Cosmetic-Formulation-API-Project/main/client/screenshots/ingredient-add.png "Adding ingredients")
+![Recipe view](https://raw.githubusercontent.com/ArmiKorhonen/Cosmetic-Formulation-API-Project/main/client/screenshots/recipe-view.png "View recipe")
+
 
 ---
 
